@@ -1,10 +1,78 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recepie sharing</title>
+<!DOCTYPE html>
+<html lang="en" xmins:th="http://www.thymeleaf.org">
+
+<head th:replace="~{layout/header :: head('Home - RecepieShare')}">
 </head>
+
 <body>
+    <header th:replacec="~{layout/header :: header}">
+    </header>
+
+    <main>
+        <selection class="hero">
+
+            <div class="hero-content">
+                <h1>Discover & Share Recipes</h1>
+
+                <p>
+                    Find delicious recipes and share your favorite dishes
+                    with other users.
+                </p>
+
+                <a th:href="@{/recipes}" class="btn btn-primary">
+                    Explore Recipes
+                </a>
+            </div>
+
+            <div class="hero-slideshow">
+
+                <div class="slide active">
+                    <img th:src="@{/images/recipe-1.jpg}" alt="Recipe">
+                </div>
+
+                <div class="slide">
+                    <img th:src="@{/images/recipe-2.jpg}" alt="Recipe">
+                </div>
+
+                <div class="slide">
+                    <img th:src="@{/images/recipe-3.jpg}" alt="Recipe">
+                </div>
+
+            </div>
+
+        </selection>
+
+        <section class="Section">
+
+            <h2>About RecipeShare</h2>
+
+            <p>
+                RecipeShare is a platform where users can discover,
+                share, and explore different recipes.
+            </p>
+
+        </section>
+
+        <section class="section">
+
+            <h2>Explore Recipes</h2>
+
+            <p>
+                Search recipes by title, description, or category.
+            </p>
+
+            <a th:href="@{/recipes}" class="btn btn-primary">
+                View Recipes
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer th:replace="~{layout/footer :: footer}">
+    </footer>
+
+    <script th:src="@{/js/main/js}"></script>
     
 </body>
 </html>

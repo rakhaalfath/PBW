@@ -1,0 +1,36 @@
+<html lang="en" xmlns:th="http://ww.thymeleaf.org">
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${title}">Recepie sharing</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header th:fragment="header">
+        <nav class="navbar">
+
+            <div class="nav-container">
+                
+                <a th:href="@{/}" class="logo">
+                    Recipe<span>Share</span>
+                </a>
+
+                <div class="nav-links">
+                    <a th:href="@{/}" class="nav-link">Home</a>
+                    <a th:href="@{/recipes}" class="nav-link">Recipes</a>
+                    <a th:href="#about" class="nav-link">About Us</a>
+                </div>
+
+                <div class="nav-auth">
+                    <a th:href="@/login" class="btn btn-outline">Login</a>
+                    <a th:href="@/register" class="btn btn-primary">Register</a>
+                </div>
+                
+            </div>
+
+        </nav>
+    </header>
