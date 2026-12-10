@@ -1,0 +1,11 @@
+spring.application.name=recipe-sharing
+
+# Database Configuration
+spring.datasource.url=jdbc:postgresql://localhost:5432/recipe_sharing
+spring.datasource.username=postgres
+spring.datasource.password=your_password_here
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# Multipart File Upload Limit (Maksimal 5MB per foto)
+spring.servlet.multipart.max-file-size=5MB
+spring.servlet.multipart.max-request-size=10MB
