@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{layout/header :: head('Admin - Category Statistics')}"></head>
+
+<body>
+    <div th:replace="~{layout/header :: header}"></div>
+
+    <main class="admin-page">
+        <h1>Admin - Category Usage Statistics</h1>
+        <nav class="admin-nav">
+            <a th:href="@{/admin}" class="btn btn-outline">Users</a>
+            <a th:href="@{/admin/categories}" class="btn btn-outline">Categories</a>
+            <a th:href="@{/admin/statistic}" class="btn btn-primary">Statistics</a>
+        </nav>
+
+        <section class="chart-box">
+            <canvas id="categoryChart" width="700" height="320"></canvas>
+        </section>
+    </main>
+
+    <div th:replace="~{layout/footer :: footer}"></div>
+
+    <!-- Kirim data label & count dari model ke Vanilla JS -->
+    <script th:inline="javascript">
+        const categoryLabels = /*[[${categoryLabels}]]*/ ["Vegetarian", "Spicy", "Dessert"];
+        const categoryCounts = /*[[${categoryCounts}]]*/ [5, 8, 3];
+    </script>
+    <script th:src="@{/js/admin-chart.js}" defer></script>
+</body>
+
+</html>

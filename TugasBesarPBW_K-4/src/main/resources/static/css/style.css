@@ -518,9 +518,7 @@ a {
 
 
 
-/* =========================
-   LOGIN & REGISTER PAGE
-========================= */
+/* LOGIN & REGISTER PAGE */
 
 .auth-page {
     padding: 50px 20px;
@@ -616,4 +614,216 @@ a {
 .auth-info,
 .auth-success {
     background-color: #f8f8f8;
+}
+
+
+
+/* RECIPE CREATE & EDIT FORM */
+
+.recipe-form-page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 50px 25px;
+}
+
+.recipe-form-card {
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    padding: 25px;
+    background-color: white;
+}
+
+.recipe-form-card h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.form-subtitle {
+    color: gray;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.recipe-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="file"],
+.form-group textarea {
+    padding: 10px 12px;
+    border: 1px solid lightgray;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: orangered;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group small {
+    color: gray;
+    font-size: 12px;
+}
+
+.category-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
+.category-options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.category-options input {
+    accent-color: orangered;
+    cursor: pointer;
+}
+
+.current-photo img {
+    width: 200px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid lightgray;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.form-actions button {
+    border: none;
+}
+
+.form-alert {
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    border: 1px solid lightgray;
+}
+
+.form-error {
+    background-color: lightsalmon;
+}
+
+
+/* ADMIN PAGES */
+
+.admin-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 25px;
+}
+
+.admin-page h1 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.admin-nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.admin-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.admin-toolbar input,
+.admin-toolbar select {
+    padding: 10px 12px;
+    border: 1px solid lightgray;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.admin-toolbar input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.admin-toolbar button {
+    border: none;
+    cursor: pointer;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border: 1px solid lightgray;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 12px;
+    border: 1px solid lightgray;
+    text-align: left;
+    font-size: 14px;
+}
+
+.admin-table th {
+    background-color: lightsalmon;
+}
+
+.btn-delete {
+    padding: 6px 12px;
+    background-color: orangered;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-delete:hover {
+    background-color: orange;
+}
+
+.chart-box {
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    padding: 20px;
+    overflow-x: auto;
 }
