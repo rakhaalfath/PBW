@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<!--head-->
+<head th:replace="~{layout/header :: head('Register - RecipeShare')}"></head>
+
+<body>
+    <!--header-->
+    <div th:replace="~{layout/header :: header}"></div>
+
+    <!--main content-->
+    <main class="auth-page">
+        <section class="auth-card">
+            <h1>Register</h1>
+            <p class="auth-subtitle">Create an account to start sharing your recipes.</p>
+
+            <!-- Pesan error jika validasi/registrasi gagal (opsional) -->
+            <div class="auth-alert auth-error" th:if="${errorMessage}" th:text="${errorMessage}">
+                Registration failed.
+            </div>
+
+            <form th:action="@{/register}" method="post" class="auth-form" id="registerForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        th:value="${fullName}"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        th:value="${username}"
+                        placeholder="Choose a username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        th:value="${email}"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Re-enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary auth-submit">
+                    Register
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a th:href="@{/login}" class="auth-link">Login here</a>
+            </p>
+        </section>
+    </main>
+
+    <!--footer-->
+    <div th:replace="~{layout/footer :: footer}"></div>
+</body>
+
+</html>

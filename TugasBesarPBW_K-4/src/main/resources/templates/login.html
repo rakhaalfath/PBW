@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<!--head-->
+<head th:replace="~{layout/header :: head('Login - RecipeShare')}"></head>
+
+<body>
+    <!--header-->
+    <div th:replace="~{layout/header :: header}"></div>
+
+    <!--main content-->
+    <main class="auth-page">
+        <section class="auth-card">
+            <h1>Login</h1>
+            <p class="auth-subtitle">Sign in to discover and share recipes.</p>
+
+            <!-- Pesan error / logout dari Spring Security atau controller (opsional) -->
+            <div class="auth-alert auth-error" th:if="${param.error}">
+                Invalid username/email or password.
+            </div>
+            <div class="auth-alert auth-info" th:if="${param.logout}">
+                You have been logged out.
+            </div>
+            <div class="auth-alert auth-success" th:if="${param.registered}">
+                Registration successful. Please log in.
+            </div>
+
+            <form th:action="@{/login}" method="post" class="auth-form">
+                <div class="form-group">
+                    <label for="username">Username or Email</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username or email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary auth-submit">
+                    Login
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a th:href="@{/register}" class="auth-link">Register here</a>
+            </p>
+        </section>
+    </main>
+
+    <!--footer-->
+    <div th:replace="~{layout/footer :: footer}"></div>
+</body>
+
+</html>

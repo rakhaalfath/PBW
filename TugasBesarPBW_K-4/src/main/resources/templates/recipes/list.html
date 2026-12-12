@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<!--head-->
+<head th:replace="~{layout/header :: head('Browse Recipes - RecipeShare')}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Recipes - RecipeShare</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!--header-->
+    <div th:replace="~{layout/header :: header}"></div>
+
+    <!--main content-->
+    <main class="recipe-page">
+
+        <!--page heading-->
+        <section class="recipe-heading">
+            <h1>Explore Recipes</h1>
+            <p>
+                Discover delicious recipes and get inspired
+                by other food lovers.
+            </p>
+        </section>
+
+        <!--search and filter-->
+        <section class="recipe-search">
+
+            <!--search-->
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    name="keyword"
+                    th:value="${keyword}"
+                    placeholder="Search recipes by title or description..."
+                >
+                <button type="button" id="searchButton">
+                    Search
+                </button>
+            </div>
+
+            <!--category filter-->
+            <div class="category-filter">
+                <h3>Filter by Category</h3>
+
+                <div class="category-options">
+                    <label>
+                        <input type="checkbox" value="breakfast">
+                        Breakfast
+                    </label>
+
+                    <label>
+                        <input type="checkbox" value="lunch">
+                        Lunch
+                    </label>
+
+                    <label>
+                        <input type="checkbox" value="dinner">
+                        Dinner
+                    </label>
+
+                    <label>
+                        <input type="checkbox" value="dessert">
+                        Dessert
+                    </label>
+
+                    <label>
+                        <input type="checkbox" value="vegetarian">
+                        Vegetarian
+                    </label>
+
+                    <label>
+                        <input type="checkbox" value="spicy">
+                        Spicy
+                    </label>
+                </div>
+            </div>
+
+        </section>
+
+        <!--recipe list-->
+        <section class="recipe-list-section">
+
+            <div class="recipe-list-heading">
+                <h2>All Recipes</h2>
+                <span id="resultCount"></span>
+            </div>
+
+            <!--recipe grid (diisi dari database via Thymeleaf)-->
+            <div class="recipe-grid" id="recipeGrid">
+                <article class="recipe-card"
+                    th:each="recipe : ${recipes}"
+                    th:attr="data-title=${recipe.title},
+                             data-description=${recipe.description},
+                             data-categories=${recipe.categoriesCsv},
+                             data-instructions=${recipe.instructions}">
+
+                    <img
+                        th:src="${recipe.imageUrl != null ? recipe.imageUrl : '/images/recipe-1.png'}"
+                        th:alt="${recipe.title}"
+                    >
+
+                    <div class="recipe-card-content">
+                        <h3 th:text="${recipe.title}">Recipe Title</h3>
+
+                        <p th:text="${recipe.description}">
+                            Recipe description.
+                        </p>
+
+                        <div class="recipe-categories">
+                            <span th:each="cat : ${recipe.categories}" th:text="${cat.name}">Category</span>
+                        </div>
+
+                        <a href="#" class="view-recipe">
+                            View Recipe
+                        </a>
+                    </div>
+
+                </article>
+            </div>
+
+            <!--empty message-->
+            <p id="emptyMessage" class="empty-message">
+                No recipes found.
+            </p>
+
+            <!--pagination-->
+            <div class="pagination" id="pagination">
+                <button type="button" id="prevButton">
+                    Previous
+                </button>
+
+                <span id="pageInfo">
+                    Page 1
+                </span>
+
+                <button type="button" id="nextButton">
+                    Next
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!--footer-->
+    <div th:replace="~{layout/footer :: footer}"></div>
+
+    <!-- RECIPE DETAIL MODAL -->
+    <div class="recipe-modal" id="recipeModal" aria-hidden="true">
+        <div class="recipe-modal-overlay" id="modalOverlay"></div>
+        <div class="recipe-modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Close">&times;</button>
+            <img id="modalImage" src="" alt="">
+            <div class="recipe-card-content">
+                <h2 id="modalTitle"></h2>
+                <div class="recipe-categories" id="modalCategories"></div>
+                <p id="modalDescription"></p>
+                <h3 class="modal-subtitle">Instructions</h3>
+                <p id="modalInstructions"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script th:src="@{/js/recipes.js}" defer></script>
+
+</body>
+
+</html>

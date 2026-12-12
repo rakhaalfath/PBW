@@ -10,8 +10,6 @@
 /* Mengatur tampilan utama halaman */
 body {
     font-family: Arial, sans-serif;
-    color: #333;
-    background: #f8f9fa;
 }
 
 /* Menghilangkan garis bawah dan mengatur warna link */
@@ -31,16 +29,12 @@ a {
 
 /* Background dan garis bawah navbar */
 .navbar {
-    background: white;
-    border-bottom: 5px solid #eee;
+    border-bottom: 5px solid lightgray;
 }
 
 /* Mengatur posisi logo, menu, dan tombol navigasi */
 .nav-container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 18px 25px;
-
+    padding: 10px 10%;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -54,7 +48,7 @@ a {
 
 /* Memberikan warna berbeda pada tulisan Share */
 .logo span {
-    color: #e85d04;
+    color: orangered;
 }
 
 /* Mengatur posisi menu Home, Recipes, dan About Us */
@@ -65,7 +59,7 @@ a {
 
 /* Mengubah warna menu ketika mouse diarahkan ke menu */
 .nav-link:hover {
-    color: #e85d04;
+    color: orangered;
 }
 
 /* Mengatur posisi tombol Login dan Register */
@@ -80,31 +74,31 @@ a {
 
 /* Style dasar untuk semua tombol */
 .btn {
-    padding: 10px 18px;
+    padding: 10px 20px;
     border-radius: 6px;
     font-weight: bold;
 }
 
 /* Tombol utama dengan background oranye */
 .btn-primary {
-    background: #e85d04;
+    background: orangered;
     color: white;
 }
 
 /* Mengubah warna tombol utama ketika mouse diarahkan */
 .btn-primary:hover {
-    background: #c94d00;
+    background: orange;
 }
 
 /* Tombol dengan background transparan dan border oranye */
 .btn-outline {
-    border: 1px solid #e85d04;
-    color: #e85d04;
+    border: 1px solid orangered;
+    color: orange;
 }
 
 /* Mengubah tampilan tombol outline ketika mouse diarahkan */
 .btn-outline:hover {
-    background: #e85d04;
+    background: orangered;
     color: white;
 }
 
@@ -114,27 +108,22 @@ a {
 
 /* Mengatur keseluruhan area hero */
 .hero {
-    min-height: 500px;
     padding: 60px 10%;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 50px;
-
-    background: #fff3e6;
+    background-color: lightsalmon;
 }
 
 /* Mengatur ukuran dan jarak judul hero */
 .hero-content h1 {
     font-size: 40px;
-    margin-bottom: 25px;
 }
 
 /* Mengatur paragraf deskripsi hero */
 .hero-content p {
     line-height: 2;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 
@@ -145,15 +134,14 @@ a {
 .hero-slideshow {
     width: 450px;
     height: 300px;
-    position: relative;
 }
 
 /* Mengatur tampilan dasar setiap slide */
 .slide {
     display: none;
+    overflow: hidden;
     width: 100%;
     height: 100%;
-    overflow: hidden;
     border-radius: 12px;
 }
 
@@ -178,14 +166,14 @@ a {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 20px;
     margin-top: 15px;
+    gap: 20px;
 }
 
 /* Style tombol Previous dan Next */
 .prev,
 .next {
-    background: #e85d04;
+    background: orangered;
     color: white;
     border: none;
     border-radius: 50%;
@@ -197,7 +185,7 @@ a {
 /* Mengubah warna tombol navigasi ketika diarahkan */
 .prev:hover,
 .next:hover {
-    background: #c94d00;
+    background: orange;
 }
 
 /* Mengatur posisi titik indikator slideshow */
@@ -210,15 +198,15 @@ a {
 .dot {
     width: 10px;
     height: 10px;
+    background-color: gray;
     border: none;
     border-radius: 50%;
-    background: #ccc;
     cursor: pointer;
 }
 
 /* Memberikan warna pada titik slide yang aktif */
 .dot.active {
-    background: #e85d04;
+    background: orangered;
 }
 
 
@@ -233,36 +221,278 @@ a {
 
 /* Mengatur paragraf dalam section */
 .section p {
-    max-width: 700px;
     line-height: 2;
     margin-bottom: 20px;
 }
 
 
 
+
+/* RECIPE PAGE */
+
+/* mengatur keseluruhan list */
+.recipe-page {
+    padding: 50px 25px;
+}
+
+
+
+/* PAGE HEADING */
+
+.recipe-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.recipe-heading h1 {
+    font-size: 36px;
+}
+
+.recipe-heading p {
+    font-size: 16px;
+    line-height: 2;
+}
+
+
+
+/* SEARCH BOX */
+
+.recipe-search {
+    background-color: lightgray;
+    border: 1px solid gray;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: 6px;
+    border: 1px solid orange;
+}
+
+.search-box input:focus {
+    border-color: orangered;
+}
+
+.search-box button {
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    background: orangered;
+    color: white;
+    border-radius: 6px;
+}
+
+.search-box button:hover {
+    background: orange;
+}
+
+
+
+/* Category Filter */
+.category-filter {
+    margin-top: 25px;
+}
+
+
+.category-options {
+    display: flex;
+    gap: 15px;
+}
+
+.category-options input {
+    accent-color: orangered;
+    cursor: pointer;
+}
+
+
+
+/* RECIPE LIST HEADING */
+
+.recipe-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+
+/* RECIPE GRID */
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+
+/* RECIPE CARD */
+
+.recipe-card {
+    background-color: lightgray;
+    border: 1px solid black;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 10px 15px;
+}
+
+.recipe-card:hover {
+    border: 1px solid orangered;
+    background-color: lightyellow;
+}
+
+.recipe-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* RECIPE CATEGORIES */
+
+.recipe-categories {
+    display: flex;
+    gap: 6px;
+    margin: 15px 0;
+}
+
+.recipe-categories span {
+    background-color: lightsalmon;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* VIEW RECIPE BUTTON */
+
+.view-recipe {
+    display: inline-block;
+    color: orange;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.view-recipe:hover {
+    color: orangered;
+    text-decoration: underline;
+}
+
+/* EMPTY MESSAGE */
+
+.empty-message {
+    display: none;
+    text-align: center;
+}
+
+/* PAGINATION */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.pagination button {
+    padding: 10px 20px;
+    background: orangered;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled) {
+    background-color: orange;
+}
+
+.pagination button:disabled {
+    background-color: lightgray;
+    color: white;
+    cursor: not-allowed;
+}
+
+
+
+/* RECIPE POP-UP MODAL */
+
+.recipe-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.recipe-modal.active {
+    display: flex;
+}
+
+.recipe-modal-box {
+    position: relative;
+    background: white;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 100%;
+    overflow-y: auto;
+}
+
+.recipe-modal-box img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: orangered;
+    color: white;
+    cursor: pointer;
+}
+
+.modal-close-btn:hover {
+    background: orange;
+}
+
+
 /* FOOTER */
 
 /* Mengatur background, warna teks, dan jarak footer */
 .footer {
-    background-color: #222;
+    background-color: black;
     color: white;
     padding-top: 35px;
 }
 
 /* Mengatur posisi konten footer */
 .footer-container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 0 25px 30px;
-
+    padding: 0 10% 30px;
     display: flex;
     justify-content: space-between;
-    gap: 40px;
 }
 
 /* Mengatur paragraf pada bagian brand */
 .footer-brand p {
-    color: #ccc;
+    color: white;
     margin-top: 15px;
 }
 
@@ -275,13 +505,115 @@ a {
 
 /* Mengubah warna link ketika mouse diarahkan */
 .footer-links a:hover {
-    color: #e85d04;
+    color: orangered;
 }
 
 /* Mengatur bagian copyright footer */
 .footer-bottom {
     text-align: center;
+    border-top: 1px solid gray;
+    color: lightgray;
     padding: 15px;
-    border-top: 1px solid #444;
-    color: #aaa;
+}
+
+
+
+/* =========================
+   LOGIN & REGISTER PAGE
+========================= */
+
+.auth-page {
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    padding: 25px;
+    background-color: white;
+}
+
+.auth-card h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.auth-subtitle {
+    color: gray;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input {
+    padding: 10px 12px;
+    border: 1px solid lightgray;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: orangered;
+}
+
+.auth-submit {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.auth-switch {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.auth-link {
+    color: orangered;
+    font-weight: bold;
+}
+
+.auth-link:hover {
+    color: orange;
+    text-decoration: underline;
+}
+
+.auth-alert {
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    border: 1px solid lightgray;
+}
+
+.auth-error {
+    background-color: lightsalmon;
+}
+
+.auth-info,
+.auth-success {
+    background-color: #f8f8f8;
 }
