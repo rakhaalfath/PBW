@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Management - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .container { max-width: 900px; margin: 30px auto; padding: 0 16px; }
+        .nav-admin { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #ddd; }
+        .nav-links a { margin-right: 16px; text-decoration: none; font-weight: bold; color: #2c7be5; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th a { text-decoration: none; color: #000; }
+        .btn-danger { background: #dc3545; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+        .btn-logout { background: #6c757d; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+        .alert-success { background: #e5ffe9; color: #006618; padding: 10px; margin-bottom: 14px; border-radius: 4px; }
+        .pagination { margin-top: 16px; }
+        .pagination a { padding: 6px 10px; border: 1px solid #ddd; margin-right: 4px; text-decoration: none; }
+        .pagination a.active { background: #2c7be5; color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-admin">
+            <div class="nav-links">
+                <a th:href="@{/admin/users}">Manajemen User</a>
+                <a th:href="@{/admin/categories}">Manajemen Kategori</a>
+                <a th:href="@{/}">Homepage</a>
+            </div>
+            <form th:action="@{/logout}" method="post" style="margin:0;">
+                <button type="submit" class="btn-logout">Logout</button>
+            </form>
+        </div>
+
+        <h2>Manajemen Pengguna</h2>
+
+        <div th:if="${successMessage}" class="alert-success" th:text="${successMessage}"></div>
+
+        <!-- Form Pencarian -->
+        <form th:action="@{/admin/users}" method="get">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="Cari username atau nama lengkap...">
+            <input type="hidden" name="sortField" th:value="${sortField}">
+            <input type="hidden" name="sortDir" th:value="${sortDir}">
+            <button type="submit">Cari</button>
+            <a th:href="@{/admin/users}" style="margin-left: 8px;">Reset</a>
+        </form>
+
+        <!-- Tabel User -->
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>
+                        <a th:href="@{/admin/users(keyword=${keyword}, sortField='username', sortDir=${sortField == 'username' ? reverseSortDir : 'asc'})}">
+                            Username <span th:if="${sortField == 'username'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+                        </a>
+                    </th>
+                    <th>
+                        <a th:href="@{/admin/users(keyword=${keyword}, sortField='name', sortDir=${sortField == 'name' ? reverseSortDir : 'asc'})}">
+                            Nama Lengkap <span th:if="${sortField == 'name'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+                        </a>
+                    </th>
+                    <th>Role</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="u, stat : ${users}">
+                    <td th:text="${(currentPage * 5) + stat.count}"></td>
+                    <td th:text="${u.username}"></td>
+                    <td th:text="${u.name}"></td>
+                    <td th:text="${u.role}"></td>
+                    <td>
+                        <form th:if="${u.role != 'ADMIN'}" th:action="@{/admin/users/delete/{username}(username=${u.username})}" method="post"
+                              onsubmit="return confirm('Yakin ingin menghapus user ini beserta semua resep dan fotonya?');">
+                            <button type="submit" class="btn-danger">Hapus</button>
+                        </form>
+                        <span th:if="${u.role == 'ADMIN'}" style="color: #888;">Admin Utama</span>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(users)}">
+                    <td colspan="5" style="text-align:center;">Tidak ada data pengguna.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Paginasi -->
+        <div class="pagination" th:if="${totalPages > 1}">
+            <a th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+               th:href="@{/admin/users(page=${i}, keyword=${keyword}, sortField=${sortField}, sortDir=${sortDir})}"
+               th:text="${i + 1}"
+               th:classappend="${i == currentPage} ? 'active' : ''"></a>
+        </div>
+    </div>
+</body>
+</html>

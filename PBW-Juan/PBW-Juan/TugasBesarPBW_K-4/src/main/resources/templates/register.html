@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Recipe Sharing</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .auth-box { max-width: 420px; margin: 50px auto; padding: 24px; border: 1px solid #ddd; border-radius: 8px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: bold; }
+        .form-group input { width: 100%; padding: 8px; box-sizing: border-box; }
+        .error-text { color: #b30000; font-size: 0.85em; }
+        .alert-error { background: #ffe5e5; color: #b30000; padding: 10px; margin-bottom: 14px; border-radius: 4px; }
+        .btn { width: 100%; padding: 10px; background: #28a745; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="auth-box">
+        <h2>Daftar Akun Baru</h2>
+
+        <div th:if="${errorMessage}" class="alert-error" th:text="${errorMessage}"></div>
+
+        <form id="registerForm" th:action="@{/register}" th:object="${user}" method="post">
+            <div class="form-group">
+                <label for="name">Nama Lengkap</label>
+                <input type="text" id="name" th:field="*{name}" required minlength="4" maxlength="50">
+                <span class="error-text" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" th:field="*{username}" required minlength="4" maxlength="30">
+                <span class="error-text" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" th:field="*{password}" required minlength="4" maxlength="60">
+                <span class="error-text" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmpassword">Konfirmasi Password</label>
+                <input type="password" id="confirmpassword" th:field="*{confirmpassword}" required minlength="4">
+            </div>
+
+            <button type="submit" class="btn">Daftar</button>
+        </form>
+
+        <p style="margin-top: 14px; text-align: center;">
+            Sudah punya akun? <a th:href="@{/login}">Login di sini</a>
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            const pass = document.getElementById('password').value;
+            const confirm = document.getElementById('confirmpassword').value;
+            if (pass !== confirm) {
+                e.preventDefault();
+                alert('Konfirmasi password tidak cocok!');
+            }
+        });
+    </script>
+</body>
+</html>

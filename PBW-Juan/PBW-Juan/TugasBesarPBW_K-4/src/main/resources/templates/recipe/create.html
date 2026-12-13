@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<!--head-->
+<head th:replace="~{layout/header :: head('Add Recipe - RecipeShare')}"></head>
+
+<body>
+    <!--header-->
+    <div th:replace="~{layout/header :: header}"></div>
+
+    <!--main content-->
+    <main class="recipe-form-page">
+        <section class="recipe-form-card">
+            <h1>Add New Recipe</h1>
+            <p class="form-subtitle">Share your recipe with other users.</p>
+
+            <!-- Pesan error validasi dari server (opsional) -->
+            <div class="form-alert form-error" th:if="${errorMessage}" th:text="${errorMessage}">
+                Failed to save recipe.
+            </div>
+
+            <form th:action="@{/recipes/create}" method="post" enctype="multipart/form-data" class="recipe-form" id="recipeForm">
+                <div class="form-group">
+                    <label for="title">Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        th:value="${recipe != null ? recipe.title : ''}"
+                        placeholder="Enter recipe title"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Short Description (Max 100 characters)</label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        maxlength="100"
+                        rows="2"
+                        placeholder="Brief description (max 100 characters)"
+                        th:text="${recipe != null ? recipe.description : ''}"
+                        required
+                    ></textarea>
+                    <small id="charCounter">0/100</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Categories (Select one or more)</label>
+                    <div class="category-options">
+                        <label th:each="cat : ${categories}">
+                            <input
+                                type="checkbox"
+                                name="categoryIds"
+                                th:value="${cat.id}"
+                            >
+                            <span th:text="${cat.name}">Category</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="instructions">Instructions</label>
+                    <textarea
+                        id="instructions"
+                        name="instructions"
+                        rows="6"
+                        placeholder="Write step-by-step cooking instructions"
+                        th:text="${recipe != null ? recipe.instructions : ''}"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="imageFile">Dish Photo</label>
+                    <input
+                        type="file"
+                        id="imageFile"
+                        name="imageFile"
+                        accept="image/*"
+                        required
+                    >
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Recipe</button>
+                    <a th:href="@{/recipes}" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!--footer-->
+    <div th:replace="~{layout/footer :: footer}"></div>
+
+    <!--javascript-->
+    <script th:src="@{/js/recipe.js}" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Category Management - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .container { max-width: 900px; margin: 30px auto; padding: 0 16px; }
+        .nav-admin { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #ddd; }
+        .nav-links a { margin-right: 16px; text-decoration: none; font-weight: bold; color: #2c7be5; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th a { text-decoration: none; color: #000; }
+        .btn-primary { background: #28a745; color: #fff; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; }
+        .btn-danger { background: #dc3545; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+        .btn-logout { background: #6c757d; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+        .alert-success { background: #e5ffe9; color: #006618; padding: 10px; margin-bottom: 14px; border-radius: 4px; }
+        .alert-error { background: #ffe5e5; color: #b30000; padding: 10px; margin-bottom: 14px; border-radius: 4px; }
+        .pagination { margin-top: 16px; }
+        .pagination a { padding: 6px 10px; border: 1px solid #ddd; margin-right: 4px; text-decoration: none; }
+        .pagination a.active { background: #2c7be5; color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-admin">
+            <div class="nav-links">
+                <a th:href="@{/admin/users}">Manajemen User</a>
+                <a th:href="@{/admin/categories}">Manajemen Kategori</a>
+                <a th:href="@{/}">Homepage</a>
+            </div>
+            <form th:action="@{/logout}" method="post" style="margin:0;">
+                <button type="submit" class="btn-logout">Logout</button>
+            </form>
+        </div>
+
+        <h2>Manajemen Kategori</h2>
+
+        <div th:if="${successMessage}" class="alert-success" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert-error" th:text="${errorMessage}"></div>
+
+        <!-- Form Tambah Kategori -->
+        <form th:action="@{/admin/categories}" th:object="${newCategory}" method="post" style="margin-bottom: 20px;">
+            <input type="text" th:field="*{name}" placeholder="Nama kategori baru (unik)..." required minlength="2" maxlength="50">
+            <button type="submit" class="btn-primary">+ Tambah Kategori</button>
+        </form>
+
+        <!-- Form Pencarian -->
+        <form th:action="@{/admin/categories}" method="get">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="Cari nama kategori...">
+            <input type="hidden" name="sortDir" th:value="${sortDir}">
+            <button type="submit">Cari</button>
+            <a th:href="@{/admin/categories}" style="margin-left: 8px;">Reset</a>
+        </form>
+
+        <!-- Tabel Kategori -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>
+                        <a th:href="@{/admin/categories(keyword=${keyword}, sortDir=${reverseSortDir})}">
+                            Nama Kategori <span th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+                        </a>
+                    </th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="cat : ${categories}">
+                    <td th:text="${cat.id}"></td>
+                    <td th:text="${cat.name}"></td>
+                    <td>
+                        <form th:action="@{/admin/categories/delete/{id}(id=${cat.id})}" method="post"
+                              onsubmit="return confirm('Hapus kategori ini? Resep dengan kategori ini tidak akan terhapus.');">
+                            <button type="submit" class="btn-danger">Hapus</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(categories)}">
+                    <td colspan="3" style="text-align:center;">Tidak ada data kategori.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Paginasi -->
+        <div class="pagination" th:if="${totalPages > 1}">
+            <a th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+               th:href="@{/admin/categories(page=${i}, keyword=${keyword}, sortDir=${sortDir})}"
+               th:text="${i + 1}"
+               th:classappend="${i == currentPage} ? 'active' : ''"></a>
+        </div>
+    </div>
+</body>
+</html>
