@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{layout/header :: head('Admin - Category Management')}"></head>
+
+<body>
+    <div th:replace="~{layout/header :: header}"></div>
+
+    <main class="admin-page">
+        <h1>Admin - Category Management</h1>
+
+        <nav class="admin-nav">
+            <a th:href="@{/admin/users}" class="btn btn-outline">Users</a>
+            <a th:href="@{/admin/categories}" class="btn btn-primary">Categories</a>
+            <a th:href="@{/admin/statistics}" class="btn btn-outline">Statistics</a>
+            <a th:href="@{/}" class="btn btn-outline">Homepage</a>
+        </nav>
+
+        <div class="auth-alert auth-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+        <div class="form-alert form-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+        <!-- Tambah kategori unik -->
+        <form th:action="@{/admin/categories}" th:object="${newCategory}" method="post" class="admin-toolbar">
+            <input
+                type="text"
+                th:field="*{name}"
+                placeholder="New unique category name..."
+                minlength="2"
+                maxlength="50"
+                required
+            >
+            <button type="submit" class="btn btn-primary">Add Category</button>
+        </form>
+
+        <!-- Cari & sort kategori -->
+        <form th:action="@{/admin/categories}" method="get" class="admin-toolbar">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="Search category...">
+            <select name="sortDir">
+                <option value="asc" th:selected="${sortDir == 'asc'}">Sort A-Z (ASC)</option>
+                <option value="desc" th:selected="${sortDir == 'desc'}">Sort Z-A (DESC)</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Filter</button>
+            <a th:href="@{/admin/categories}" class="btn btn-outline">Reset</a>
+        </form>
+
+        <!-- Tabel kategori -->
+        <div class="table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>
+                            <a th:href="@{/admin/categories(keyword=${keyword}, sortDir=${reverseSortDir})}">
+                                Category Name
+                                <span th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+                            </a>
+                        </th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="cat : ${categories}">
+                        <td th:text="${cat.id}">1</td>
+                        <td th:text="${cat.name}">Vegetarian</td>
+                        <td>
+                            <form th:action="@{/admin/categories/delete/{id}(id=${cat.id})}"
+                                  method="post"
+                                  class="delete-form"
+                                  data-confirm="Delete this category? Recipes will not be deleted, only this category will be removed from them."
+                                  onsubmit="return confirm('Delete this category? Recipes will not be deleted, only this category will be removed from them.');">
+                                <button type="submit" class="btn-delete">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(categories)}">
+                        <td colspan="3">No categories found.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Paginasi (0-based index sesuai kode yang berjalan) -->
+        <div class="pagination" th:if="${totalPages != null and totalPages > 1}">
+            <a th:if="${currentPage > 0}"
+               th:href="@{/admin/categories(page=${currentPage - 1}, keyword=${keyword}, sortDir=${sortDir})}"
+               class="btn btn-outline">Prev</a>
+
+            <a th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+               th:href="@{/admin/categories(page=${i}, keyword=${keyword}, sortDir=${sortDir})}"
+               th:text="${i + 1}"
+               th:classappend="${i == currentPage} ? 'btn btn-primary' : 'btn btn-outline'">1</a>
+
+            <a th:if="${currentPage < totalPages - 1}"
+               th:href="@{/admin/categories(page=${currentPage + 1}, keyword=${keyword}, sortDir=${sortDir})}"
+               class="btn btn-outline">Next</a>
+        </div>
+    </main>
+
+    <div th:replace="~{layout/footer :: footer}"></div>
+    <script th:src="@{/js/main.js}" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<!--head-->
+<head th:replace="~{layout/header :: head('Register - RecipeShare')}"></head>
+
+<body>
+    <!--header-->
+    <div th:replace="~{layout/header :: header}"></div>
+
+    <!--main content-->
+    <main class="auth-page">
+        <section class="auth-card">
+            <h1>Register</h1>
+            <p class="auth-subtitle">Create an account to start sharing your recipes.</p>
+
+            <!-- Pesan error jika validasi/registrasi gagal -->
+            <div class="auth-alert auth-error" th:if="${errorMessage}" th:text="${errorMessage}">
+                Registration failed.
+            </div>
+
+            <form id="registerForm" th:action="@{/register}" th:object="${user}" method="post" class="auth-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        th:field="*{name}"
+                        placeholder="Enter your full name"
+                        minlength="4"
+                        maxlength="50"
+                        required
+                    >
+                    <span class="auth-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        th:field="*{username}"
+                        placeholder="Choose a username"
+                        minlength="4"
+                        maxlength="30"
+                        required
+                    >
+                    <span class="auth-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        th:field="*{password}"
+                        placeholder="Create a password"
+                        minlength="4"
+                        maxlength="60"
+                        required
+                    >
+                    <span class="auth-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmpassword">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirmpassword"
+                        th:field="*{confirmpassword}"
+                        placeholder="Re-enter your password"
+                        minlength="4"
+                        required
+                    >
+                    <span class="auth-error" th:if="${#fields.hasErrors('confirmpassword')}" th:errors="*{confirmpassword}"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary auth-submit">
+                    Register
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a th:href="@{/login}" class="auth-link">Login here</a>
+            </p>
+            <p class="auth-switch">
+                <a th:href="@{/}" class="auth-link">Back to Home</a>
+            </p>
+        </section>
+    </main>
+
+    <!--footer-->
+    <div th:replace="~{layout/footer :: footer}"></div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            const pass = document.getElementById('password').value;
+            const confirm = document.getElementById('confirmpassword').value;
+            if (pass !== confirm) {
+                e.preventDefault();
+                alert('Konfirmasi password tidak cocok!');
+            }
+        });
+    </script>
+</body>
+
+</html>

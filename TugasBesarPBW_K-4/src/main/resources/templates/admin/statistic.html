@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{layout/header :: head('Admin - Category Statistics')}"></head>
+
+<body>
+    <div th:replace="~{layout/header :: header}"></div>
+
+    <main class="admin-page">
+        <h1>Admin - Category Usage Statistics</h1>
+
+        <nav class="admin-nav">
+            <a th:href="@{/admin/users}" class="btn btn-outline">Users</a>
+            <a th:href="@{/admin/categories}" class="btn btn-outline">Categories</a>
+            <a th:href="@{/admin/statistics}" class="btn btn-primary">Statistics</a>
+            <a th:href="@{/}" class="btn btn-outline">Homepage</a>
+        </nav>
+
+        <section class="chart-box">
+            <canvas id="categoryChart" width="700" height="320"></canvas>
+        </section>
+
+        <div class="table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Category Name</th>
+                        <th>Recipe Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="s, iter : ${stats}">
+                        <td th:text="${iter.count}">1</td>
+                        <td th:text="${s.categoryName}">Vegetarian</td>
+                        <td th:text="${s.recipeCount}">0</td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(stats)}">
+                        <td colspan="3">No category statistics available.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <div th:replace="~{layout/footer :: footer}"></div>
+
+    <script>
+        fetch('/api/categories/stats')
+            .then(response => response.json())
+            .then(data => {
+                const canvas = document.getElementById('categoryChart');
+                if (!canvas || !Array.isArray(data) || data.length === 0) return;
+
+                const ctx = canvas.getContext('2d');
+                const labels = data.map(item => item.categoryName ?? item.name ?? '');
+                const counts = data.map(item => Number(item.recipeCount ?? item.count ?? 0));
+                const maxVal = Math.max(...counts, 1);
+
+                const barWidth = 60;
+                const gap = 35;
+                const baseY = 260;
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.font = '13px Arial';
+
+                labels.forEach((label, i) => {
+                    const count = counts[i] || 0;
+                    const barHeight = Math.round((count / maxVal) * 180);
+                    const x = 50 + i * (barWidth + gap);
+                    const y = baseY - barHeight;
+
+                    ctx.fillStyle = 'orangered';
+                    ctx.fillRect(x, y, barWidth, barHeight);
+
+                    ctx.fillStyle = 'black';
+                    ctx.fillText(String(count), x + 20, y - 8);
+                    ctx.fillText(label, x, baseY + 20);
+                });
+            })
+            .catch(err => console.error('Failed to load category statistics:', err));
+    </script>
+</body>
+
+</html>

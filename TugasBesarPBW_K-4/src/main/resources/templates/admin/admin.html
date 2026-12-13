@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{layout/header :: head('Admin - User Management')}"></head>
+
+<body>
+    <div th:replace="~{layout/header :: header}"></div>
+
+    <main class="admin-page">
+        <h1>Admin - User Management</h1>
+
+        <nav class="admin-nav">
+            <a th:href="@{/admin/users}" class="btn btn-primary">Users</a>
+            <a th:href="@{/admin/categories}" class="btn btn-outline">Categories</a>
+            <a th:href="@{/}" class="btn btn-outline">Homepage</a>
+        </nav>
+
+        <div class="auth-alert auth-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+        <div class="auth-alert auth-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+        <!-- Pencarian & Sorting -->
+        <form th:action="@{/admin/users}" method="get" class="admin-toolbar">
+            <input
+                type="text"
+                name="keyword"
+                th:value="${keyword}"
+                placeholder="Search username or full name..."
+            >
+            <select name="sortField">
+                <option value="username" th:selected="${sortField == 'username'}">Sort by Username</option>
+                <option value="name" th:selected="${sortField == 'name'}">Sort by Full Name</option>
+            </select>
+            <select name="sortDir">
+                <option value="asc" th:selected="${sortDir == 'asc'}">Ascending (ASC)</option>
+                <option value="desc" th:selected="${sortDir == 'desc'}">Descending (DESC)</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Apply</button>
+            <a th:href="@{/admin/users}" class="btn btn-outline">Reset</a>
+        </form>
+
+        <!-- Tabel User -->
+        <div class="table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>
+                            <a th:href="@{/admin/users(keyword=${keyword}, sortField='username', sortDir=${sortField == 'username' ? reverseSortDir : 'asc'})}">
+                                Username
+                                <span th:if="${sortField == 'username'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+                            </a>
+                        </th>
+                        <th>
+                            <a th:href="@{/admin/users(keyword=${keyword}, sortField='name', sortDir=${sortField == 'name' ? reverseSortDir : 'asc'})}">
+                                Full Name
+                                <span th:if="${sortField == 'name'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+                            </a>
+                        </th>
+                        <th>Role</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="u, stat : ${users}">
+                        <td th:text="${(currentPage != null ? currentPage * 5 : 0) + stat.count}">1</td>
+                        <td th:text="${u.username}">user1</td>
+                        <td th:text="${u.name}">User One</td>
+                        <td th:text="${u.role}">USER</td>
+                        <td>
+                            <form th:if="${u.role != 'ADMIN'}"
+                                  th:action="@{/admin/users/delete/{username}(username=${u.username})}"
+                                  method="post"
+                                  class="delete-form"
+                                  data-confirm="Delete this user? All recipes and photos uploaded by this user will also be deleted."
+                                  onsubmit="return confirm('Delete this user? All recipes and photos uploaded by this user will also be deleted.');">
+                                <button type="submit" class="btn-delete">Delete</button>
+                            </form>
+                            <span th:if="${u.role == 'ADMIN'}">Admin Utama</span>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(users)}">
+                        <td colspan="5">No users found.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Paginasi (0-based index sesuai halaman pertama) -->
+        <div class="pagination" th:if="${totalPages != null and totalPages > 1}">
+            <a th:if="${currentPage > 0}"
+               th:href="@{/admin/users(page=${currentPage - 1}, keyword=${keyword}, sortField=${sortField}, sortDir=${sortDir})}"
+               class="btn btn-outline">Prev</a>
+
+            <a th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+               th:href="@{/admin/users(page=${i}, keyword=${keyword}, sortField=${sortField}, sortDir=${sortDir})}"
+               th:text="${i + 1}"
+               th:classappend="${i == currentPage} ? 'btn btn-primary' : 'btn btn-outline'">1</a>
+
+            <a th:if="${currentPage < totalPages - 1}"
+               th:href="@{/admin/users(page=${currentPage + 1}, keyword=${keyword}, sortField=${sortField}, sortDir=${sortDir})}"
+               class="btn btn-outline">Next</a>
+        </div>
+    </main>
+
+    <div th:replace="~{layout/footer :: footer}"></div>
+    <script th:src="@{/js/main.js}" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,630 @@
+/* ================= GENERAL ================= */
+* {
+    box-sizing: border-box; /* Lebar elemen sudah termasuk padding & border */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif; /* Font utama halaman */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.section {
+    padding: 60px 10%; /* Jarak antar bagian halaman */
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    border-bottom: 5px solid lightgray;
+}
+
+.nav-container {
+    padding: 10px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Logo di kiri, menu & tombol di kanan */
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: orangered; /* Warna aksen pada kata "Share" */
+}
+
+.nav-links,
+.nav-auth {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-link:hover {
+    color: orangered;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: orangered;
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: orange;
+}
+
+.btn-outline {
+    border: 1px solid orangered;
+    color: orange;
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: orangered;
+    color: white;
+}
+
+/* ================= HERO & SLIDESHOW ================= */
+.hero {
+    padding: 60px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background-color: lightsalmon;
+}
+
+.hero-content h1 {
+    font-size: 40px;
+}
+
+.hero-content p {
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.hero-slideshow {
+    width: 450px;
+    height: 300px;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.slide.active {
+    display: block; /* Hanya slide aktif yang terlihat */
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Gambar memenuhi frame tanpa gepeng */
+}
+
+.slide-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+    gap: 20px;
+}
+
+.prev,
+.next {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: orangered;
+    color: white;
+    cursor: pointer;
+}
+
+.prev:hover,
+.next:hover {
+    background: orange;
+}
+
+.slide-dots {
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border: none;
+    border-radius: 50%;
+    background: gray;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: orangered;
+}
+
+.section h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.section p {
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+/* ================= RECIPE LIST & MODAL ================= */
+.recipe-page {
+    padding: 50px 25px;
+}
+
+.recipe-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.recipe-heading h1 {
+    font-size: 36px;
+}
+
+.recipe-heading p {
+    line-height: 2;
+}
+
+.recipe-search {
+    background: lightgray;
+    border: 1px solid gray;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid orange;
+    border-radius: 6px;
+}
+
+.search-box button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    background: orangered;
+    color: white;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: orange;
+}
+
+.category-filter {
+    margin-top: 20px;
+}
+
+.category-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.category-options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.category-options input {
+    accent-color: orangered;
+    cursor: pointer;
+}
+
+.recipe-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 kolom kartu resep */
+    gap: 25px;
+}
+
+.recipe-card {
+    background: lightgray;
+    border: 1px solid black;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 10px 15px;
+}
+
+.recipe-card:hover {
+    border-color: orangered;
+    background: lightyellow;
+}
+
+.recipe-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.recipe-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 15px 0;
+}
+
+.recipe-categories span {
+    background: lightsalmon;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.view-recipe {
+    display: inline-block;
+    color: orange;
+    font-weight: bold;
+}
+
+.view-recipe:hover {
+    color: orangered;
+    text-decoration: underline;
+}
+
+.empty-message {
+    display: none;
+    text-align: center;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.pagination button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background: orangered;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled) {
+    background: orange;
+}
+
+.pagination button:disabled {
+    background: lightgray;
+    cursor: not-allowed;
+}
+
+.recipe-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6); /* Latar gelap transparan di belakang pop-up */
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.recipe-modal.active {
+    display: flex;
+}
+
+.recipe-modal-box {
+    position: relative;
+    background: white;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 100%;
+    overflow-y: auto;
+}
+
+.recipe-modal-box img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: orangered;
+    color: white;
+    cursor: pointer;
+}
+
+.modal-close-btn:hover {
+    background: orange;
+}
+
+/* ================= AUTH & RECIPE FORM ================= */
+.auth-page {
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.recipe-form-page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 50px 25px;
+}
+
+.auth-card,
+.recipe-form-card {
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    padding: 25px;
+    background: white;
+}
+
+.recipe-form-card {
+    max-width: 700px;
+}
+
+.auth-card h1,
+.recipe-form-card h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.auth-subtitle,
+.form-subtitle,
+.form-group small {
+    color: gray;
+    font-size: 13px;
+}
+
+.auth-subtitle,
+.form-subtitle {
+    margin-bottom: 20px;
+}
+
+.auth-form,
+.recipe-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 10px 12px;
+    border: 1px solid lightgray;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: orangered;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.current-photo img {
+    width: 200px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid lightgray;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.auth-submit {
+    width: 100%;
+}
+
+.auth-switch {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.auth-link {
+    color: orangered;
+    font-weight: bold;
+}
+
+.auth-link:hover {
+    color: orange;
+    text-decoration: underline;
+}
+
+.auth-alert,
+.form-alert {
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    background: #f8f8f8;
+}
+
+.auth-error,
+.form-error {
+    background: lightsalmon;
+}
+
+/* ================= ADMIN ================= */
+.admin-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 25px;
+}
+
+.admin-page h1 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.admin-nav,
+.admin-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.admin-toolbar input,
+.admin-toolbar select {
+    padding: 10px 12px;
+    border: 1px solid lightgray;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.admin-toolbar input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.table-wrap {
+    overflow-x: auto; /* Scroll horizontal di layar kecil */
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border: 1px solid lightgray;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 12px;
+    border: 1px solid lightgray;
+    text-align: left;
+    font-size: 14px;
+}
+
+.admin-table th {
+    background: lightsalmon;
+}
+
+.btn-delete {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    background: orangered;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-delete:hover {
+    background: orange;
+}
+
+.chart-box {
+    background: white;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    background: black;
+    color: white;
+    padding-top: 35px;
+}
+
+.footer-container {
+    padding: 0 10% 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-brand p {
+    margin-top: 15px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-links a:hover {
+    color: orangered;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid gray;
+    color: lightgray;
+    padding: 15px;
+}
