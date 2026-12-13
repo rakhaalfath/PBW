@@ -1,149 +1,215 @@
-// Mengambil elemen input kata kunci pencarian berdasarkan ID
 const searchInput = document.getElementById("searchInput");
-// Mengambil tombol pencarian berdasarkan ID
 const searchButton = document.getElementById("searchButton");
-// Mengambil seluruh checkbox kategori lalu mengubahnya menjadi Array agar bisa memakai metode array (.filter, .map)
-const categoryCheckboxes = [...document.querySelectorAll(".category-options input")];
-// Mengambil seluruh kartu resep lalu mengubahnya menjadi Array
-const recipeCards = [...document.querySelectorAll(".recipe-card")];
-// Mengambil elemen pesan yang muncul saat tidak ada resep cocok
+const categoryCheckboxes = document.querySelectorAll(".category-options input");
+const recipeCards = document.querySelectorAll(".recipe-card");
+
 const emptyMessage = document.getElementById("emptyMessage");
-// Mengambil wadah kontrol paginasi
 const pagination = document.getElementById("pagination");
-// Mengambil tombol halaman sebelumnya
 const prevButton = document.getElementById("prevButton");
-// Mengambil tombol halaman berikutnya
 const nextButton = document.getElementById("nextButton");
-// Mengambil elemen teks penunjuk halaman aktif dan total halaman
 const pageInfo = document.getElementById("pageInfo");
 
-// Mengambil elemen kontainer utama modal resep
+// Elemen untuk modal pop-up detail resep
 const recipeModal = document.getElementById("recipeModal");
-// Mengambil elemen lapisan latar gelap (overlay) di belakang kotak modal
 const modalOverlay = document.getElementById("modalOverlay");
-// Mengambil tombol tutup (close) di dalam modal
 const closeModalBtn = document.getElementById("closeModalBtn");
-// Mengambil elemen gambar di dalam modal
 const modalImage = document.getElementById("modalImage");
-// Mengambil elemen judul resep di dalam modal
 const modalTitle = document.getElementById("modalTitle");
-// Mengambil elemen wadah daftar kategori di dalam modal
 const modalCategories = document.getElementById("modalCategories");
-// Mengambil elemen deskripsi singkat di dalam modal
 const modalDescription = document.getElementById("modalDescription");
-// Mengambil elemen instruksi memasak di dalam modal
 const modalInstructions = document.getElementById("modalInstructions");
 
-// Menetapkan jumlah maksimal kartu resep yang tampil per halaman
-const recipesPerPage = 3;
-// Menyimpan nomor halaman yang sedang aktif (awal: halaman 1)
-let currentPage = 1;
-// Menyimpan hasil penyaringan kartu resep yang sesuai pencarian & kategori
-let filteredRecipes = [];
 
-// Memfilter kartu resep, menghitung paginasi, dan memperbarui tampilan daftar
-function updateRecipes(resetPage = true) {
-    // Mengatur ulang ke halaman 1 jika dipicu oleh perubahan filter/pencarian
-    if (resetPage) currentPage = 1;
+// paginasi
+const recipesPerPage = 3; // Jumlah maksimal resep per halaman
+let currentPage = 1;      // Halaman aktif saat ini
+let filteredRecipes = []; // Menyimpan resep yang lolos pencarian/filter
 
-    // Menormalkan kata kunci pencarian (huruf kecil & tanpa spasi tepi)
+
+// fungsi filter resep
+function filterRecipes() {
+    // ambil kata kunci pencarian (huruf kecil dan tanpa spasi berlebih)
     const keyword = searchInput.value.toLowerCase().trim();
-    // Mengambil nilai kategori yang sedang dicentang pengguna
-    const selected = categoryCheckboxes.filter(cb => cb.checked).map(cb => cb.value);
 
-    // Menyaring kartu resep yang cocok dengan kata kunci dan memuat semua kategori terpilih
-    filteredRecipes = recipeCards.filter(card => {
-        const text = `${card.dataset.title} ${card.dataset.description}`.toLowerCase();
-        const cats = card.dataset.categories.split(",");
-        return text.includes(keyword) && selected.every(cat => cats.includes(cat));
-    });
+    // ambil daftar kategori yang sedang dicentang
+    const selectedCategories = [];
+    for (let i = 0; i < categoryCheckboxes.length; i++) {
+        if (categoryCheckboxes[i].checked) {
+            selectedCategories.push(categoryCheckboxes[i].value);
+        }
+    }
 
-    // Menghitung total halaman berdasarkan jumlah hasil filter
-    const totalPages = Math.ceil(filteredRecipes.length / recipesPerPage);
-    // Menentukan batas indeks awal dan akhir data pada halaman aktif
-    const start = (currentPage - 1) * recipesPerPage;
-    const end = start + recipesPerPage;
+    // kosongkan hasil filter sebelumnya
+    filteredRecipes = [];
 
-    // Menyembunyikan semua kartu terlebih dahulu lalu menampilkan hanya kartu pada halaman aktif
-    recipeCards.forEach(card => (card.style.display = "none"));
-    filteredRecipes.slice(start, end).forEach(card => (card.style.display = "block"));
+    // cek satu per satu kartu resep
+    for (let i = 0; i < recipeCards.length; i++) {
+        const card = recipeCards[i];
+        const title = card.dataset.title.toLowerCase();
+        const description = card.dataset.description.toLowerCase();
+        const categories = card.dataset.categories.split(",");
 
-    // Menampilkan pesan kosong bila tidak ada resep yang cocok
-    emptyMessage.style.display = filteredRecipes.length === 0 ? "block" : "none";
-    // Menyembunyikan bar paginasi jika hasil hanya 1 halaman atau kosong
-    pagination.style.display = totalPages <= 1 ? "none" : "flex";
-    // Memperbarui informasi posisi halaman
-    pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
-    // Mengatur status aktif/nonaktif tombol Prev dan Next
+        // cek apakah judul atau deskripsi mengandung kata kunci
+        const matchesKeyword = title.includes(keyword) || description.includes(keyword);
+
+        // cek apakah semua kategori yang dicentang ada di resep ini
+        let matchesCategory = true;
+        for (let j = 0; j < selectedCategories.length; j++) {
+            if (!categories.includes(selectedCategories[j])) {
+                matchesCategory = false;
+                break;
+            }
+        }
+
+        // jika cocok keduanya, masukkan ke daftar filteredRecipes
+        if (matchesKeyword && matchesCategory) {
+            filteredRecipes.push(card);
+        }
+    }
+
+    // Setiap kali filter berubah, kembalikan ke halaman 1
+    currentPage = 1;
+    displayRecipes();
+}
+
+
+// fungsi menampilkan resep dan paginasi
+function displayRecipes() {
+    // sembunyikan semua kartu resep terlebih dahulu
+    for (let i = 0; i < recipeCards.length; i++) {
+        recipeCards[i].style.display = "none";
+    }
+
+    const totalRecipes = filteredRecipes.length;
+    const totalPages = Math.ceil(totalRecipes / recipesPerPage);
+
+    // hitung indeks awal dan akhir untuk halaman saat ini
+    const startIndex = (currentPage - 1) * recipesPerPage;
+    const endIndex = startIndex + recipesPerPage;
+
+    // tampilkan hanya kartu resep yang masuk di halaman saat ini
+    for (let i = startIndex; i < endIndex && i < totalRecipes; i++) {
+        filteredRecipes[i].style.display = "block";
+    }
+
+    // tampilkan pesan kosong jika tidak ada resep yang cocok
+    if (totalRecipes === 0) {
+        emptyMessage.style.display = "block";
+    } else {
+        emptyMessage.style.display = "none";
+    }
+
+    //sSembunyikan pagination jika hanya ada 1 halaman atau kosong
+    if (totalPages <= 1) {
+        pagination.style.display = "none";
+    } else {
+        pagination.style.display = "flex";
+    }
+
+    // perbarui tulisan halaman dan status tombol Prev/Next
+    pageInfo.textContent = "Page " + currentPage + " of " + totalPages;
     prevButton.disabled = currentPage === 1;
     nextButton.disabled = currentPage >= totalPages;
 }
 
-// Membuka atau menutup modal detail resep dan mengisi datanya dari kartu yang dipilih
-function toggleModal(show, card = null) {
-    // Keluar lebih awal jika elemen modal tidak tersedia di halaman
+
+// fungsi buka dan tutup modal pop-up
+function openModal(card) {
     if (!recipeModal) return;
 
-    // Mengisi konten modal ketika modal dibuka dengan data kartu resep
-    if (show && card) {
-        const img = card.querySelector("img");
-        modalImage.src = img?.getAttribute("src") || "";
-        modalImage.alt = img?.alt || card.dataset.title || "";
-        modalTitle.textContent = card.dataset.title || "";
-        modalDescription.textContent = card.dataset.description || "";
-        modalInstructions.textContent = card.dataset.instructions || "Instructions are not available yet.";
-        modalCategories.innerHTML = [...card.querySelectorAll(".recipe-categories span")]
-            .map(s => `<span>${s.textContent}</span>`)
-            .join("");
+    const img = card.querySelector("img");
+    modalImage.src = img ? img.getAttribute("src") : "";
+    modalImage.alt = img ? img.alt : card.dataset.title;
+    modalTitle.textContent = card.dataset.title || "";
+    modalDescription.textContent = card.dataset.description || "";
+    modalInstructions.textContent = card.dataset.instructions || "Instructions are not available yet.";
+
+    // kosongkan kategori lama di modal, lalu isi ulang dari kartu 
+    modalCategories.innerHTML = "";
+    const categorySpans = card.querySelectorAll(".recipe-categories span");
+    for (let i = 0; i < categorySpans.length; i++) {
+        const badge = document.createElement("span");
+        badge.textContent = categorySpans[i].textContent;
+        modalCategories.appendChild(badge);
     }
 
-    // Mengaktifkan/menonaktifkan kelas visual modal dan memperbarui status aksesibilitas
-    recipeModal.classList.toggle("active", show);
-    recipeModal.setAttribute("aria-hidden", String(!show));
+    recipeModal.classList.add("active");
+    recipeModal.setAttribute("aria-hidden", "false");
 }
 
-// Berpindah halaman sebanyak `step` (-1 untuk sebelumnya, +1 untuk berikutnya) jika masih dalam rentang valid
-function changePage(step) {
-    const totalPages = Math.ceil(filteredRecipes.length / recipesPerPage);
-    const next = currentPage + step;
-    if (next >= 1 && next <= totalPages) {
-        currentPage = next;
-        updateRecipes(false);
-    }
+function closeModal() {
+    if (!recipeModal) return;
+
+    recipeModal.classList.remove("active");
+    recipeModal.setAttribute("aria-hidden", "true");
 }
 
-// Menangani klik pembuka modal ('.view-recipe') serta penutup modal (overlay atau tombol close)
-document.addEventListener("click", e => {
-    const viewLink = e.target.closest(".view-recipe");
+
+// event listener 
+// klik tombol "View Recipe" di setiap kartu
+for (let i = 0; i < recipeCards.length; i++) {
+    const card = recipeCards[i];
+    const viewLink = card.querySelector(".view-recipe");
     if (viewLink) {
-        e.preventDefault();
-        toggleModal(true, viewLink.closest(".recipe-card"));
-    } else if (e.target === modalOverlay || e.target === closeModalBtn) {
-        toggleModal(false);
+        viewLink.addEventListener("click", function (event) {
+            event.preventDefault();
+            openModal(card);
+        });
+    }
+}
+
+// tutup modal saat klik tombol X atau latar gelap
+if (closeModalBtn) {
+    closeModalBtn.addEventListener("click", closeModal);
+}
+if (modalOverlay) {
+    modalOverlay.addEventListener("click", closeModal);
+}
+
+// tutup modal saat tekan tombol Escape
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && recipeModal && recipeModal.classList.contains("active")) {
+        closeModal();
     }
 });
 
-// Menutup modal aktif saat tombol Escape ditekan
-document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && recipeModal?.classList.contains("active")) toggleModal(false);
+// pencarian saat klik tombol Search
+searchButton.addEventListener("click", function () {
+    filterRecipes();
 });
 
-// Menjalankan pencarian dan mereset ke halaman 1 saat menekan Enter di input pencarian
-searchInput.addEventListener("keydown", e => {
-    if (e.key === "Enter") {
-        e.preventDefault();
-        updateRecipes(true);
+// pencarian saat tekan Enter di kotak pencarian
+searchInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        filterRecipes();
     }
 });
 
-// Menjalankan pencarian dan mereset ke halaman 1 saat tombol cari diklik
-searchButton.addEventListener("click", () => updateRecipes(true));
-// Memperbarui filter dan mereset ke halaman 1 setiap kali checkbox kategori diubah
-categoryCheckboxes.forEach(cb => cb.addEventListener("change", () => updateRecipes(true)));
-// Memindahkan ke halaman sebelumnya tanpa mereset halaman
-prevButton.addEventListener("click", () => changePage(-1));
-// Memindahkan ke halaman berikutnya tanpa mereset halaman
-nextButton.addEventListener("click", () => changePage(1));
+// filter otomatis saat checkbox kategori diubah
+for (let i = 0; i < categoryCheckboxes.length; i++) {
+    categoryCheckboxes[i].addEventListener("change", function () {
+        filterRecipes();
+    });
+}
 
-// Menjalankan render dan filter awal saat skrip dimuat
-updateRecipes(true);
+// tombol halaman sebelumnya (Previous)
+prevButton.addEventListener("click", function () {
+    if (currentPage > 1) {
+        currentPage--;
+        displayRecipes();
+    }
+});
+
+// tombol halaman berikutnya (Next)
+nextButton.addEventListener("click", function () {
+    const totalPages = Math.ceil(filteredRecipes.length / recipesPerPage);
+    if (currentPage < totalPages) {
+        currentPage++;
+        displayRecipes();
+    }
+});
+
+
+// tampilan awal saat halaman dibuka
+filterRecipes();

@@ -65,6 +65,6 @@ function resetInterval() {
 }
 
 
-// Tampilkan slide pertama dan mulai slideshow
+// tampilkan slide pertama dan mulai slideshow
 showSlide(0);
 resetInterval();

@@ -18,7 +18,7 @@
     <main class="recipe-page">
 
         <!--page heading-->
-        <section class="recipe-heading" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <section class="recipe-heading recipe-heading-bar">
             <div>
                 <h1>Explore Recipes</h1>
                 <p>
@@ -28,7 +28,7 @@
             </div>
             <a th:href="@{/recipes/create}"
                sec:authorize="isAuthenticated()"
-               style="background-color: #28a745; color: #fff; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">
+               class="btn-create-recipe">
                 + Create Recipe
             </a>
         </section>
@@ -81,14 +81,14 @@
                              data-categories=${recipe.categoriesCsv},
                              data-instructions=${recipe.instructions}">
 
-                        <img
-                            th:src="${recipe.photoPath != null ? (recipe.photoPath.startsWith('/') ? recipe.photoPath : '/' + recipe.photoPath) : '/images/recipe-1.png'}"
-                            th:alt="${recipe.title}"
-                        >
+                    <img
+                        th:src="${recipe.photoPath != null ? (recipe.photoPath.startsWith('/') ? recipe.photoPath : '/' + recipe.photoPath) : '/images/recipe-1.png'}"
+                        th:alt="${recipe.title}"
+                    >
 
                     <div class="recipe-card-content">
                         <h3 th:text="${recipe.title}">Recipe Title</h3>
-                        <small style="color: #6c757d; display: block; margin-bottom: 6px;">
+                        <small class="recipe-author">
                             By <strong th:text="${recipe.username}">author</strong>
                         </small>
 
@@ -96,29 +96,23 @@
                             Recipe description.
                         </p>
 
-                        <!-- <div class="recipe-categories">
-                            <span th:each="cat : ${recipe.categories}" th:text="${cat.name}">Category</span>
-                        </div> -->
                         <div class="recipe-categories">
                             <span th:each="cat : ${recipe.categoryNames}" th:text="${cat}">Category</span>
                         </div>
 
-                        <div style="display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap;">
+                        <div class="recipe-actions">
                             <a href="#" class="view-recipe">
                                 View Recipe
                             </a>
 
-                            <!-- Tombol Edit & Delete hanya muncul untuk pemilik resep atau Admin -->
                             <!-- Tombol Edit & Delete hanya muncul untuk pemilik resep -->
                             <th:block th:if="${username != null and username == recipe.username}">
-                                <a th:href="@{/recipes/edit/{id}(id=${recipe.id})}"
-                                style="background: #ffc107; color: #212529; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
+                                <a th:href="@{/recipes/edit/{id}(id=${recipe.id})}" class="btn-edit-recipe">
                                     Edit
                                 </a>
-                                <form th:action="@{/recipes/delete/{id}(id=${recipe.id})}" method="post" style="margin: 0;"
-                                    onsubmit="return confirm('Yakin ingin menghapus resep ini?');">
-                                    <button type="submit"
-                                            style="background: #dc3545; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-weight: 600;">
+                                <form th:action="@{/recipes/delete/{id}(id=${recipe.id})}" method="post" class="delete-recipe-form"
+                                      onsubmit="return confirm('Yakin ingin menghapus resep ini?');">
+                                    <button type="submit" class="btn-delete-recipe">
                                         Delete
                                     </button>
                                 </form>

@@ -14,9 +14,9 @@
             <h1>Login</h1>
             <p class="auth-subtitle">Sign in to discover and share recipes.</p>
 
-            <!-- Pesan status dari Spring Security / Redirect -->
+            <!-- pesan status dari Spring Security / Redirect -->
             <div class="auth-alert auth-error" th:if="${param.error}">
-                Invalid username/email or password.
+                Invalid username or password.
             </div>
             <div class="auth-alert auth-info" th:if="${param.logout}">
                 You have been logged out.

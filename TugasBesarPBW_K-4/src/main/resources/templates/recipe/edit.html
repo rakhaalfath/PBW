@@ -16,8 +16,8 @@
 
             <form th:action="@{/recipes/edit/{id}(id=${recipeId})}" th:object="${recipeForm}" method="post" enctype="multipart/form-data" class="recipe-form" id="recipeForm">
 
-                <div class="form-alert form-error" th:if="${#fields.hasAnyErrors()}" style="background:#ffe5e5; color:#b30000; padding:10px; border-radius:4px; margin-bottom:14px;">
-                    <ul style="margin:0; padding-left:18px;">
+                <div class="form-alert form-error" th:if="${#fields.hasAnyErrors()}">
+                    <ul class="error-list">
                         <li th:each="err : ${#fields.allErrors()}" th:text="${err}">Error</li>
                     </ul>
                 </div>
@@ -48,10 +48,10 @@
                     <textarea id="instructions" th:field="*{instructions}" rows="6" placeholder="Write step-by-step cooking instructions" required></textarea>
                 </div>
 
-                <div class="form-group" th:if="${currentPhoto != null}">
+                <div class="form-group current-photo" th:if="${currentPhoto != null}">
                     <label>Current Photo</label>
                     <div>
-                        <img th:src="@{${currentPhoto}}" alt="Current Recipe Photo" style="max-width: 220px; border-radius: 6px; margin-bottom: 8px;">
+                        <img th:src="@{${currentPhoto}}" alt="Current Recipe Photo">
                     </div>
                 </div>
 
@@ -60,11 +60,11 @@
                     <input type="file" id="photo" th:field="*{photo}" accept="image/*">
                 </div>
 
-                <div class="form-actions" style="display: flex; gap: 12px; align-items: center; margin-top: 20px;">
-                    <button type="submit" class="btn btn-primary" style="background-color: #28a745; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; cursor: pointer;">
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-save-recipe">
                         Update Recipe
                     </button>
-                    <a th:href="@{/recipes}" class="btn btn-outline" style="background-color: transparent; color: #6c757d; border: 1px solid #6c757d; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">
+                    <a th:href="@{/recipes}" class="btn btn-cancel-recipe">
                         Cancel
                     </a>
                 </div>
