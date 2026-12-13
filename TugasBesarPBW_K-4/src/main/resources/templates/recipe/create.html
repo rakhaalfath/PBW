@@ -16,7 +16,7 @@
 
             <form th:action="@{/recipes/create}" th:object="${recipeForm}" method="post" enctype="multipart/form-data" class="recipe-form" id="recipeForm">
                 
-                <!-- Tampilkan semua error validasi dari Spring jika ada -->
+                <!-- tampilkan semua error validasi dari Spring jika ada -->
                 <div class="form-alert form-error" th:if="${#fields.hasAnyErrors()}">
                     <ul class="error-list">
                         <li th:each="err : ${#fields.allErrors()}" th:text="${err}">Error</li>

@@ -18,7 +18,7 @@
         <div class="auth-alert auth-success" th:if="${successMessage}" th:text="${successMessage}"></div>
         <div class="auth-alert auth-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
 
-        <!-- Pencarian & Sorting -->
+        <!-- pencarian dan sorting -->
         <form th:action="@{/admin/users}" method="get" class="admin-toolbar">
             <input
                 type="text"
@@ -38,7 +38,7 @@
             <a th:href="@{/admin/users}" class="btn btn-outline">Reset</a>
         </form>
 
-        <!-- Tabel User -->
+        <!-- tabel user -->
         <div class="table-wrap">
             <table class="admin-table">
                 <thead>
@@ -85,7 +85,7 @@
             </table>
         </div>
 
-        <!-- Paginasi (0-based index sesuai halaman pertama) -->
+        <!-- paginasi (0-based index sesuai halaman pertama) -->
         <div class="pagination" th:if="${totalPages != null and totalPages > 1}">
             <a th:if="${currentPage > 0}"
                th:href="@{/admin/users(page=${currentPage - 1}, keyword=${keyword}, sortField=${sortField}, sortDir=${sortDir})}"

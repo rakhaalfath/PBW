@@ -105,7 +105,7 @@
                                 View Recipe
                             </a>
 
-                            <!-- Tombol Edit & Delete hanya muncul untuk pemilik resep -->
+                            <!-- tombol Edit & Delete hanya muncul untuk pemilik resep -->
                             <th:block th:if="${username != null and username == recipe.username}">
                                 <a th:href="@{/recipes/edit/{id}(id=${recipe.id})}" class="btn-edit-recipe">
                                     Edit
@@ -150,7 +150,7 @@
     <!--footer-->
     <div th:replace="~{layout/footer :: footer}"></div>
 
-    <!-- RECIPE DETAIL MODAL -->
+    <!-- recipe detail modal -->
     <div class="recipe-modal" id="recipeModal" aria-hidden="true">
         <div class="recipe-modal-overlay" id="modalOverlay"></div>
         <div class="recipe-modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">

@@ -19,7 +19,7 @@
         <div class="auth-alert auth-success" th:if="${successMessage}" th:text="${successMessage}"></div>
         <div class="form-alert form-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
 
-        <!-- Tambah kategori unik -->
+        <!-- tambah kategori unik -->
         <form th:action="@{/admin/categories}" th:object="${newCategory}" method="post" class="admin-toolbar">
             <input
                 type="text"
@@ -32,7 +32,7 @@
             <button type="submit" class="btn btn-primary">Add Category</button>
         </form>
 
-        <!-- Cari & sort kategori -->
+        <!-- cari dan sort kategori -->
         <form th:action="@{/admin/categories}" method="get" class="admin-toolbar">
             <input type="text" name="keyword" th:value="${keyword}" placeholder="Search category...">
             <select name="sortDir">
@@ -43,7 +43,7 @@
             <a th:href="@{/admin/categories}" class="btn btn-outline">Reset</a>
         </form>
 
-        <!-- Tabel kategori -->
+        <!-- tabel kategori -->
         <div class="table-wrap">
             <table class="admin-table">
                 <thead>
@@ -79,7 +79,7 @@
             </table>
         </div>
 
-        <!-- Paginasi (0-based index sesuai kode yang berjalan) -->
+        <!-- paginasi (0-based index sesuai kode yang berjalan) -->
         <div class="pagination" th:if="${totalPages != null and totalPages > 1}">
             <a th:if="${currentPage > 0}"
                th:href="@{/admin/categories(page=${currentPage - 1}, keyword=${keyword}, sortDir=${sortDir})}"

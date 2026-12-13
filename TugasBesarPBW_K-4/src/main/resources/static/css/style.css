@@ -1,11 +1,11 @@
 * {
-    box-sizing: border-box; /* Lebar elemen sudah termasuk padding & border */
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
 body {
-    font-family: Arial, sans-serif; /* Font utama halaman */
+    font-family: Arial, sans-serif;
 }
 
 a {
@@ -14,7 +14,7 @@ a {
 }
 
 .section {
-    padding: 60px 10%; /* Jarak antar bagian halaman */
+    padding: 60px 10%;
 }
 
 /* navbar */
